@@ -1,8 +1,7 @@
-from qgis.PyQt.QtCore import QUrl, QUrlQuery, QEventLoop
+from qgis.PyQt.QtCore import QEventLoop
 from qgis.PyQt.QtWidgets import QDialog
 
 from .constants import NMT_SERVICE_URL
-from . import PLUGIN_NAME, PLUGIN_VERSION
 from .utils import QgisNetworkClient
 
 if not hasattr(QEventLoop, 'exec'):

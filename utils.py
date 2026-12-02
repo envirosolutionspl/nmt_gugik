@@ -1,6 +1,7 @@
 import os
 
-from qgis.core import QgsApplication, QgsMessageLog, Qgis, QgsNetworkAccessManager
+from qgis.core import (QgsApplication, QgsMessageLog,
+                       Qgis, QgsNetworkAccessManager)
 from qgis.PyQt.QtWidgets import QMessageBox, QWidget
 from qgis.PyQt.QtGui import QIcon, QPalette, QPixmap
 from qgis.PyQt.QtCore import QUrl, QUrlQuery, QEventLoop, Qt
@@ -65,15 +66,27 @@ class QgsTools:
 
     @staticmethod
     def pushLogInfo(message: str) -> None:
-        QgsMessageLog.logMessage(message, tag=PLUGIN_NAME, level=Qgis.MessageLevel.Info)
+        QgsMessageLog.logMessage(
+            message,
+            tag=PLUGIN_NAME,
+            level=Qgis.MessageLevel.Info
+        )
 
     @staticmethod
     def pushLogWarning(message: str) -> None:
-        QgsMessageLog.logMessage(message, tag=PLUGIN_NAME, level=Qgis.MessageLevel.Warning)
+        QgsMessageLog.logMessage(
+            message,
+            tag=PLUGIN_NAME,
+            level=Qgis.MessageLevel.Warning
+        )
 
     @staticmethod
     def pushLogCritical(message: str) -> None:
-        QgsMessageLog.logMessage(message, tag=PLUGIN_NAME, level=Qgis.MessageLevel.Critical)
+        QgsMessageLog.logMessage(
+            message,
+            tag=PLUGIN_NAME,
+            level=Qgis.MessageLevel.Critical
+        )
 
 
 class QgisNetworkClient:
@@ -154,7 +167,10 @@ class MessageUtils:
 
 
 class ThemeUtils:
-    """Wspólne dla okien wtyczki (dock, okno wyboru branży QGIS Feed): motyw jasny/ciemny i logo."""
+    """
+    Wspólne dla okien wtyczki (dock, okno wyboru
+    branży QGIS Feed): motyw jasny/ciemny i logo.
+    """
 
     PLUGIN_DIR = os.path.dirname(__file__)
 
@@ -167,21 +183,39 @@ class ThemeUtils:
             if theme_name:
                 name = theme_name
         except AttributeError as e:
-            MessageUtils.pushLogCritical(f"Atrybut motywu jest niedostępny (AttributeError): {e}")
+            MessageUtils.pushLogCritical(
+                f"Atrybut motywu jest niedostępny (AttributeError): {e}"
+            )
         except RuntimeError as e:
-            MessageUtils.pushLogCritical(f"Aplikacja QGIS nie jest w pełni zainicjalizowana (RuntimeError): {e}")
+            MessageUtils.pushLogCritical(
+                "Aplikacja QGIS nie jest w pełni zainicjalizowana "
+                f"(RuntimeError): {e}"
+            )
         except TypeError as e:
-            MessageUtils.pushLogCritical(f"Nieoczekiwany typ danych przy pobieraniu motywu (TypeError): {e}")
+            MessageUtils.pushLogCritical(
+                "Nieoczekiwany typ danych przy pobieraniu motywu "
+                f"(TypeError): {e}"
+            )
         except Exception as e:
-            MessageUtils.pushLogCritical(f"Nieoczekiwany błąd: {e}")
+            MessageUtils.pushLogCritical(
+                f"Nieoczekiwany błąd: {e}"
+            )
 
         if 'night' in name or 'dark' in name:
             return True
-        return QgsApplication.palette().color(QPalette.ColorRole.Window).lightness() < 128
+        return (
+            QgsApplication
+            .palette()
+            .color(QPalette.ColorRole.Window)
+            .lightness() < 128
+        )
 
     @staticmethod
     def repolishAll(window):
-        """Pełne przeliczenie stylu okna i wszystkich jego widgetów (po zmianie właściwości "theme")."""
+        """
+        Pełne przeliczenie stylu okna i wszystkich jego
+        widgetów (po zmianie właściwości "theme").
+        """
         for widget in [window] + window.findChildren(QWidget):
             widget.style().unpolish(widget)
             widget.style().polish(widget)
@@ -189,12 +223,18 @@ class ThemeUtils:
 
     @staticmethod
     def setLogo(label, filename, height):
-        """Wstawia logo z images/ do etykiety, w skali ekranu (bez rozpikselowania przy 125-150%)."""
+        """
+        Wstawia logo z images/ do etykiety, w skali
+        ekranu (bez rozpikselowania przy 125-150%).
+        """
         pix = QPixmap(os.path.join(ThemeUtils.PLUGIN_DIR, 'images', filename))
         if pix.isNull():
             return
         dpr = label.devicePixelRatioF()
-        pix = pix.scaledToHeight(int(height * dpr), Qt.TransformationMode.SmoothTransformation)
+        pix = pix.scaledToHeight(
+            int(height * dpr),
+            Qt.TransformationMode.SmoothTransformation
+        )
         pix.setDevicePixelRatio(dpr)
         label.setScaledContents(False)
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
