@@ -7,7 +7,7 @@ name=Przechwyć Wysokość GUGiK
 qgisMinimumVersion=3.28
 qgisMaximumVersion=4.99
 description=Pozwala na sprawdzenie wysokości terenu w danym punkcie na podstawie API GUGiK NMT. EN: Allows user to check elevation level of the terrain (Poland only) based on GUGiK's NMT service
-version=2.1.0
+version=2.1.1
 author=EnviroSolutions Sp. z o.o.
 email=gis@envirosolutions.pl
 
@@ -22,9 +22,11 @@ repository=https://github.com/envirosolutionspl/nmt_gugik
 hasProcessingProvider=no
 # Uncomment the following line and add your changelog:
 changelog=
-  Wersja 2.1.0
-   * Zautomatyzowanie procesu publikacji wtyczek w repozytorium QGIS
-   * Zmiana działania qgisfeeda
+  Wersja 2.1.1
+   * Poprawa jakości kodu - flake8
+#  Wersja 2.1.0
+#   * Zautomatyzowanie procesu publikacji wtyczek w repozytorium QGIS
+#   * Zmiana działania qgisfeeda
 #  Wersja 2.0.0
 #  * Zmiana wyglądu wtyczki
 #  * Zmiana linków w stopce
