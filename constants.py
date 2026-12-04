@@ -2,7 +2,8 @@ FEED_URL = 'https://qgisfeed.envirosolutions.pl/'
 INDUSTRIES_URL = 'https://qgisfeed.envirosolutions.pl/api/v1/industries/'
 INDUSTRIES_TIMEOUT_MS = 3000
 
-# Klucze QgsSettings wspólne dla wszystkich wtyczek EnviroSolutions w profilu QGIS
+# Klucze QgsSettings wspólne dla wszystkich
+# wtyczek EnviroSolutions w profilu QGIS
 FEED_KEY_USER_ID = 'anonymous_user_id'
 FEED_KEY_INDUSTRY = 'selected_industry'
 FEED_APP_PROPERTY_DIALOG_HANDLED = 'envirosolutions_industry_dialog_handled'
